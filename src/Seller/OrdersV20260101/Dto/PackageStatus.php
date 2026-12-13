@@ -22,6 +22,7 @@ final class PackageStatus extends Dto
      * - `PENDING_SCHEDULE` (Package awaiting pickup scheduling)
      * - `PENDING_PICK_UP` (Package ready for carrier collection from seller)
      * - `PENDING_DROP_OFF` (Package awaiting seller delivery to carrier)
+     * - `PENDING_CARRIER_SCAN` (Package awaiting first carrier scan)
      * - `LABEL_CANCELLED` (Shipping label canceled by seller)
      * - `PICKED_UP` (Package collected by carrier from seller location)
      * - `DROPPED_OFF` (Package delivered to carrier by seller)

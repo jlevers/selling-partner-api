@@ -733,8 +733,7 @@
                             }
                         }
                     }
-                },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+                }
             },
             "put": {
                 "tags": [
@@ -1153,7 +1152,6 @@
                         }
                     }
                 },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL",
                 "x-codegen-request-body-name": "body"
             },
             "delete": {
@@ -1407,8 +1405,7 @@
                             }
                         }
                     }
-                },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+                }
             },
             "patch": {
                 "tags": [
@@ -1815,7 +1812,6 @@
                         }
                     }
                 },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL",
                 "x-codegen-request-body-name": "body"
             }
         },
@@ -3643,8 +3639,7 @@
                             }
                         }
                     }
-                },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+                }
             }
         }
     },

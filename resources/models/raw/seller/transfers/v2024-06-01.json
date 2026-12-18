@@ -410,8 +410,7 @@
                             }
                         }
                     }
-                },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+                }
             },
             "post": {
                 "description": "Initiates an on-demand payout to the seller's default deposit method in Seller Central for the given `marketplaceId` and `accountType`, if eligible. You can only initiate one on-demand payout for each marketplace and account type within a 24-hour period. \n\n**Usage Plan:**\n\n| Rate (requests per second) | Burst |\n| ---- | ---- |\n| 0.017 | 2 |\n\nThe `x-amzn-RateLimit-Limit` response header contains the usage plan rate limits for the operation, when available. The preceding table contains the default rate and burst values for this operation. Selling partners whose business demands require higher throughput might have higher rate and burst values than those shown here. For more information, refer to [Usage Plans and Rate Limits](https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits-in-the-sp-api).",
@@ -667,7 +666,6 @@
                         }
                     }
                 },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL",
                 "x-codegen-request-body-name": "body"
             }
         },
@@ -978,8 +976,7 @@
                             }
                         }
                     }
-                },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+                }
             }
         },
         "/finances/transfers/2024-06-01/payouts/expected": {
@@ -1302,8 +1299,7 @@
                             }
                         }
                     }
-                },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL"
+                }
             }
         }
     },
@@ -1782,16 +1778,6 @@
                     }
                 },
                 "description": "The expiration date of the card used for payment. If the payment method is not `card`, the expiration date is `null`."
-            },
-            "PaymentMethodTypeList": {
-                "type": "array",
-                "description": "The list of payment method types that are present.",
-                "example": [
-                    "BANK_ACCOUNT, CARD"
-                ],
-                "items": {
-                    "$ref": "#/components/schemas/PaymentMethodType"
-                }
             },
             "PaymentMethodType": {
                 "type": "string",

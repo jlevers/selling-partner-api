@@ -17,7 +17,7 @@ final class CollectFreightPickupDetails extends Dto
     /**
      * @param  ?\DateTimeInterface  $requestedPickUp  Date on which the items can be picked up from vendor warehouse by Buyer used for WePay/Collect vendors.
      * @param  ?\DateTimeInterface  $scheduledPickUp  Date on which the items are scheduled to be picked from vendor warehouse by Buyer used for WePay/Collect vendors.
-     * @param  ?\DateTimeInterface  $carrierAssignmentDate  Date on which the carrier is being scheduled to pickup items from vendor warehouse by Byer used for WePay/Collect vendors.
+     * @param  ?\DateTimeInterface  $carrierAssignmentDate  Date on which the carrier is being scheduled to pickup items from vendor warehouse by the buyer used for WePay/Collect vendors.
      */
     public function __construct(
         public ?\DateTimeInterface $requestedPickUp = null,

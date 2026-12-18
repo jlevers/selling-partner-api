@@ -21,7 +21,7 @@ final class ItemDetails extends Dto
      * @param  ?string  $lotNumberSourceType  The identifier type used for the lot number source. Provide this field when you specify `lotNumberSourceReference`.
      * @param  ?string  $countryOfOrigin  The two-character country code for the country where the product was manufactured or originates. Use ISO 3166-1 alpha-2 format.
      * @param  ?RegulationReferences  $regulationReferences  Regulatory requirements and compliance information for the item, including reference numbers, verification codes, and exemption codes. Use this field to specify applicable regulations such as EU Deforestation Regulation (EUDR).
-     * @param  ?Expiry  $expiry  Expiry refers to the collection of dates required  for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.
+     * @param  ?Expiry  $expiry  Expiry refers to the collection of dates required for certain items. These could be either expiryDate or mfgDate and expiryAfterDuration. These are mandatory for perishable items.
      * @param  ?Money  $maximumRetailPrice  An amount of money, including units in the form of currency.
      * @param  ?string  $handlingCode  Identification of the instructions on how specified item/carton/pallet should be handled.
      */

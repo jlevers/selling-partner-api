@@ -19,7 +19,7 @@ final class PackedItems extends Dto
      * @param  ?string  $buyerProductIdentifier  Buyer Standard Identification Number (ASIN) of an item.
      * @param  ?string  $vendorProductIdentifier  The vendor selected product identification of the item. Should be the same as was sent in the purchase order.
      * @param  ?ItemQuantity  $packedQuantity  Details of item quantity.
-     * @param  ?PackageItemDetails  $itemDetails  Item details for be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate.
+     * @param  ?PackageItemDetails  $itemDetails  Item details to be provided for every item in shipment at either the item or carton or pallet level, whichever is appropriate.
      */
     public function __construct(
         public ?string $itemSequenceNumber = null,

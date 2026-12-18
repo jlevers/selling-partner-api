@@ -16,7 +16,7 @@ final class VendorDetails extends Dto
 {
     /**
      * @param  ?PartyIdentification  $sellingParty  Name/Address and tax details of the party.
-     * @param  ?string  $vendorShipmentIdentifier  Unique vendor shipment id which is not used in last 365 days
+     * @param  ?string  $vendorShipmentIdentifier  Unique vendor shipment ID that has not been used in the last 365 days.
      */
     public function __construct(
         public ?PartyIdentification $sellingParty = null,

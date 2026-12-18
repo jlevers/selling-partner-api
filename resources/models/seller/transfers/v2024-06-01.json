@@ -411,7 +411,6 @@
                         }
                     }
                 },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL",
                 "tags": [
                     "TransfersV20240601"
                 ]
@@ -670,7 +669,6 @@
                         }
                     }
                 },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL",
                 "x-codegen-request-body-name": "body",
                 "tags": [
                     "TransfersV20240601"
@@ -985,7 +983,6 @@
                         }
                     }
                 },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL",
                 "tags": [
                     "TransfersV20240601"
                 ]
@@ -1312,7 +1309,6 @@
                         }
                     }
                 },
-                "x-amzn-api-internal": "INTERNAL_AND_EXTERNAL",
                 "tags": [
                     "TransfersV20240601"
                 ]
@@ -1794,16 +1790,6 @@
                     }
                 },
                 "description": "The expiration date of the card used for payment. If the payment method is not `card`, the expiration date is `null`."
-            },
-            "PaymentMethodTypeList": {
-                "type": "array",
-                "description": "The list of payment method types that are present.",
-                "example": [
-                    "BANK_ACCOUNT, CARD"
-                ],
-                "items": {
-                    "$ref": "#/components/schemas/PaymentMethodType"
-                }
             },
             "PaymentMethodType": {
                 "type": "string",

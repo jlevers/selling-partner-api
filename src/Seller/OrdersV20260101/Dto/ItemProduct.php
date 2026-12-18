@@ -14,22 +14,30 @@ use SellingPartnerApi\Dto;
 
 final class ItemProduct extends Dto
 {
+    protected static array $complexArrayTypes = ['itemIdentifiers' => ItemIdentifier::class];
+
     /**
      * @param  ?string  $asin  The Amazon Standard Identification Number (ASIN), which uniquely identifies a product (catalog item).
      * @param  ?string  $title  The product name or title as displayed to customers in the marketplace.
      * @param  ?string  $sellerSku  The seller SKU of a product (catalog item). This is a unique number assigned by the seller when listing an item.
+     * @param  ?string  $harmonizedSystemCode  The tariff classification for the product offer when the order was placed, in the nomenclature the order's marketplace uses: the World Customs Organization's Harmonized System (HS) or a country-specific extension of it, such as the US Harmonized Tariff Schedule (HTS) or Turkiye's GTIP. For example, 8518210000.
+     * @param  ?string  $countryOfOrigin  The country in which the product was manufactured or produced, captured from the product offer when the order was placed. An ISO 3166-1 alpha-2 country code. For example, CN.
      * @param  ?ItemCondition  $condition  Detailed information about the physical condition and quality state of the item being sold.
      * @param  ?ItemPrice  $price  Pricing information for the order item.
      * @param  ?string[]  $serialNumbers  Unique serial numbers for products that require individual tracking, typically provided for FBA orders.
      * @param  ?ItemCustomization  $customization  Information about any personalization, customization, or special modifications applied to this order item.
+     * @param  ItemIdentifier[]|null  $itemIdentifiers  Additional identifiers associated with this product.
      */
     public function __construct(
         public ?string $asin = null,
         public ?string $title = null,
         public ?string $sellerSku = null,
+        public ?string $harmonizedSystemCode = null,
+        public ?string $countryOfOrigin = null,
         public ?ItemCondition $condition = null,
         public ?ItemPrice $price = null,
         public ?array $serialNumbers = null,
         public ?ItemCustomization $customization = null,
+        public ?array $itemIdentifiers = null,
     ) {}
 }

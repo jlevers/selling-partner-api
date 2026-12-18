@@ -14,7 +14,10 @@ use SellingPartnerApi\Dto;
 
 final class OrderItem extends Dto
 {
-    protected static array $complexArrayTypes = ['associatedOrderItems' => AssociatedOrderItem::class];
+    protected static array $complexArrayTypes = [
+        'associatedOrderItems' => AssociatedOrderItem::class,
+        'tradeIns' => TradeIn::class,
+    ];
 
     /**
      * @param  string  $orderItemId  A unique identifier for this specific item within the order.
@@ -31,6 +34,8 @@ final class OrderItem extends Dto
      * @param  ?ItemCancellation  $cancellation  The cancellation information of the order item.
      * @param  ?ItemFulfillment  $fulfillment  Information about how the order item should be processed, packed, and shipped to the customer.
      * @param  ?ItemTax  $tax  Tax information for an order item.
+     * @param  TradeIn[]|null  $tradeIns  Items that the customer traded in toward the purchase of this order item. Only present for orders in the Amazon Autos program, where the list is empty if the customer didn't trade anything in. For orders outside of Amazon Autos, this property isn't returned.
+     * @param  ?PaymentApplication  $paymentApplication  The customer's payment application for an order item, including how they want to pay (such as `CASH`, `FINANCE`, or `LEASE`) and information about each applicant. Only available for orders in the Amazon Autos program.
      */
     public function __construct(
         public string $orderItemId,
@@ -45,5 +50,7 @@ final class OrderItem extends Dto
         public ?ItemCancellation $cancellation = null,
         public ?ItemFulfillment $fulfillment = null,
         public ?ItemTax $tax = null,
+        public ?array $tradeIns = null,
+        public ?PaymentApplication $paymentApplication = null,
     ) {}
 }

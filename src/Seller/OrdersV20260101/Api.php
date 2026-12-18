@@ -4,6 +4,8 @@ namespace SellingPartnerApi\Seller\OrdersV20260101;
 
 use Saloon\Http\Response;
 use SellingPartnerApi\BaseResource;
+use SellingPartnerApi\Seller\OrdersV20260101\Dto\CancelOrderRequest;
+use SellingPartnerApi\Seller\OrdersV20260101\Requests\CancelOrder;
 use SellingPartnerApi\Seller\OrdersV20260101\Requests\GetOrder;
 use SellingPartnerApi\Seller\OrdersV20260101\Requests\SearchOrders;
 
@@ -55,6 +57,17 @@ class Api extends BaseResource
     public function getOrder(string $orderId, ?array $includedData = null): Response
     {
         $request = new GetOrder($orderId, $includedData);
+
+        return $this->connector->send($request);
+    }
+
+    /**
+     * @param  string  $orderId  An Amazon-defined order identifier.
+     * @param  CancelOrderRequest  $cancelOrderRequest  The request body of the `cancelOrder` operation, which includes the reason for the cancellation.
+     */
+    public function cancelOrder(string $orderId, CancelOrderRequest $cancelOrderRequest): Response
+    {
+        $request = new CancelOrder($orderId, $cancelOrderRequest);
 
         return $this->connector->send($request);
     }

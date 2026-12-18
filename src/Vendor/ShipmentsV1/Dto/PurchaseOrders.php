@@ -18,7 +18,7 @@ final class PurchaseOrders extends Dto
 
     /**
      * @param  ?string  $purchaseOrderNumber  Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.
-     * @param  ?\DateTimeInterface  $purchaseOrderDate  Purchase order numbers involved in this shipment, list all the PO that are involved as part of this shipment.
+     * @param  ?\DateTimeInterface  $purchaseOrderDate  The date the purchase order was placed in ISO 8601 date-time format.
      * @param  ?string  $shipWindow  Date range in which shipment is expected for these purchase orders.
      * @param  PurchaseOrderItems[]|null  $items  A list of the items that are associated to the PO in this transport and their associated details.
      */

@@ -2315,8 +2315,7 @@
                     },
                     "Amount": {
                         "type": "number",
-                        "description": "The currency amount.",
-                        "format": "double"
+                        "description": "The currency amount."
                     }
                 },
                 "description": "Currency type and amount."

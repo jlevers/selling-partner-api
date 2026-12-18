@@ -17,7 +17,7 @@ use SellingPartnerApi\Vendor\ShipmentsV1\Dto\ShipmentDetails;
 final class GetShipmentDetailsResponse extends Response
 {
     /**
-     * @param  ?ShipmentDetails  $payload  The request schema for the GetShipmentDetails operation.
+     * @param  ?ShipmentDetails  $payload  The request schema for the `GetShipmentDetails` operation.
      * @param  ?ErrorList  $errors  A list of error responses returned when a request is unsuccessful.
      */
     public function __construct(

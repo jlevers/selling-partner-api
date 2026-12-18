@@ -17,7 +17,7 @@ use SellingPartnerApi\Vendor\ShipmentsV1\Dto\TransportationLabels;
 final class GetShipmentLabels extends Response
 {
     /**
-     * @param  ?TransportationLabels  $payload  The request schema for the GetShipmentLabels operation.
+     * @param  ?TransportationLabels  $payload  The request schema for the `GetShipmentLabels` operation.
      * @param  ?ErrorList  $errors  A list of error responses returned when a request is unsuccessful.
      */
     public function __construct(

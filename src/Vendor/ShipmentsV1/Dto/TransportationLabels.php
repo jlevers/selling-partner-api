@@ -18,7 +18,7 @@ final class TransportationLabels extends Dto
 
     /**
      * @param  ?Pagination  $pagination  The pagination elements required to retrieve the remaining data.
-     * @param  TransportLabel[]|null  $transportLabels  A list of one or more ShipmentLabels.
+     * @param  TransportLabel[]|null  $transportLabels  A list of one or more shipment labels.
      */
     public function __construct(
         public ?Pagination $pagination = null,

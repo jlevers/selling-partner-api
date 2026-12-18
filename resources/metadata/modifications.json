@@ -141,6 +141,13 @@
                 }
             }
         }
+      ],
+      "2026-01-01": [
+        {
+          "comment": "cancelOrder 202 response declares application/json content with no schema, which crashes the generator",
+          "action": "delete",
+          "path": "paths./orders/2026-01-01/orders/{orderId}/cancellation.put.responses.202.content"
+        }
       ]
     },
     "reports": {

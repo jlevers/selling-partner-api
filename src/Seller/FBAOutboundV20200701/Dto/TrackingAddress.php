@@ -15,13 +15,13 @@ use SellingPartnerApi\Dto;
 final class TrackingAddress extends Dto
 {
     /**
-     * @param  string  $country  The country.
      * @param  ?string  $city  The city.
      * @param  ?string  $state  The state.
+     * @param  ?string  $country  The country.
      */
     public function __construct(
-        public string $country,
         public ?string $city = null,
         public ?string $state = null,
+        public ?string $country = null,
     ) {}
 }

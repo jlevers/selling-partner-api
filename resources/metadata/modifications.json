@@ -47,12 +47,9 @@
           ]
         },
         {
-          "comment": "TrackingEvent addresses returned by Amazon may omit city and state",
-          "action": "replace",
-          "path": "components.schemas.TrackingAddress.required",
-          "value": [
-            "country"
-          ]
+          "comment": "TrackingEvent addresses returned by Amazon may omit city, state and country, or be empty",
+          "action": "delete",
+          "path": "components.schemas.TrackingAddress.required"
         },
         {
           "comment": "Remove required 'sellerReturnReasonCode', see https://github.com/jlevers/selling-partner-api/issues/706",

@@ -4899,9 +4899,6 @@
                 "format": "date-time"
             },
             "TrackingAddress": {
-                "required": [
-                    "country"
-                ],
                 "type": "object",
                 "properties": {
                     "city": {

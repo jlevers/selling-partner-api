@@ -15,13 +15,13 @@ use SellingPartnerApi\Dto;
 final class Error extends Dto
 {
     /**
-     * @param  string  $code  An error code that identifies the type of error that occurred.
-     * @param  string  $message  A message that describes the error condition.
+     * @param  ?string  $code  An error code that identifies the type of error that occurred.
+     * @param  ?string  $message  A message that describes the error condition.
      * @param  ?string  $details  Additional details that can help the caller understand or fix the issue.
      */
     public function __construct(
-        public string $code,
-        public string $message,
+        public ?string $code = null,
+        public ?string $message = null,
         public ?string $details = null,
     ) {}
 }

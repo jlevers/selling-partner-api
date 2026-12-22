@@ -2318,10 +2318,6 @@
                 "description": "A list of error responses returned when a request is unsuccessful."
             },
             "Error": {
-                "required": [
-                    "code",
-                    "message"
-                ],
                 "type": "object",
                 "properties": {
                     "code": {

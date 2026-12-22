@@ -13,6 +13,15 @@
         }
       ]
     },
+    "easy-ship": {
+      "2022-03-23": [
+        {
+          "comment": "Errors in rejectedOrders returned by Amazon may omit code, see https://github.com/jlevers/selling-partner-api/issues/915",
+          "action": "delete",
+          "path": "components.schemas.Error.required"
+        }
+      ]
+    },
     "fba-inbound": {
       "0": [
         {

@@ -147,4 +147,24 @@ class DocumentDownloadTest extends TestCase
         $this->assertEquals('UTF-8', mb_detect_encoding($data[0]['Field1'], 'UTF-8, ISO-8859-1', true));
         $this->assertEquals('Gähnen', $data[0]['Field1']);
     }
+
+    public function test_document_download_removes_bom_from_every_line(): void
+    {
+        $contents = "\u{FEFF}item-name\tprice\r\n\u{FEFF}Widget\t1\r\n\u{FEFF}Gadget\t2\r\n";
+
+        // Amazon doesn't always report the right charset, so check a mislabeled one too
+        foreach (['UTF-8', 'Cp1252'] as $charset) {
+            $client = new HttpClient(['handler' => HandlerStack::create(new MockHandler([
+                new Response(200, ['Content-Type' => "text/plain; charset={$charset}"], $contents),
+            ]))]);
+            $document = new ReportDocument('TEST_ID', 'https://test.com/report.txt');
+
+            $data = $document->download('GET_MERCHANT_LISTINGS_ALL_DATA', true, null, $client);
+
+            $this->assertSame([
+                ['item-name' => 'Widget', 'price' => '1'],
+                ['item-name' => 'Gadget', 'price' => '2'],
+            ], $data, $charset);
+        }
+    }
 }

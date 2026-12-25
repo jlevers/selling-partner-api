@@ -74,6 +74,12 @@ trait DownloadsDocument
         // SimpleXML or as a plain TAB/CSV, but the original encoding is required to parse XLSX
         // and PDF documents.
         if (! ($contentType === ContentType::XLSX || $contentType === ContentType::PDF)) {
+            // Amazon can start every line of a flat file with a UTF-8 BOM. Remove it before
+            // converting, so it doesn't end up in the parsed headers and values.
+            if ($contentType === ContentType::CSV || $contentType === ContentType::TAB) {
+                $contents = preg_replace('/^(\xEF\xBB\xBF)+/m', '', $contents);
+            }
+
             $contents = mb_convert_encoding(
                 $contents,
                 static::$defaultEncoding,

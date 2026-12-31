@@ -14,31 +14,44 @@ use SellingPartnerApi\Dto;
 
 final class Context extends Dto
 {
+    protected static array $complexArrayTypes = ['payments' => Payment::class, 'promotions' => Promotion::class];
+
     /**
      * @param  string  $contextType  The type of context.
      * @param  ?string  $storeName  The store name associated with the transaction.
-     * @param  ?string  $orderType  The order type of the transaction.
-     * @param  ?string  $channel  The channel of the transaction. For example: `MFN`.
+     * @param  ?string  $orderType  **Deprecated.** Not returned. The order type of the transaction.
+     * @param  ?string  $channel  The sales channel for the transaction.
+     * @param  ?string  $sellerStoreName  The seller's store name where the payment event occurred.
+     * @param  ?string  $providerId  The Amazon-defined identifier of the solution provider.
      * @param  ?string  $asin  The Amazon Standard Identification Number (ASIN) of the item.
      * @param  ?string  $sku  The Stock Keeping Unit (SKU) of the item.
      * @param  ?int  $quantityShipped  The quantity of the item shipped.
      * @param  ?string  $fulfillmentNetwork  The fulfillment network of the item.
-     * @param  ?string  $paymentType  The type of payment.
-     * @param  ?string  $paymentMethod  The method of payment.
-     * @param  ?string  $paymentReference  The reference number of the payment.
+     * @param  ?string  $paymentType  **Deprecated.** Not returned. The type of payment.
+     * @param  ?string  $paymentMethod  **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.
+     * @param  ?string  $paymentReference  **Deprecated.** Not returned. The reference number of the payment.
      * @param  ?\DateTimeInterface  $paymentDate  A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+     * @param  Payment[]|null  $payments  The payment instruments that were charged for the transaction. There is one entry per instrument.
      * @param  ?string  $deferralReason  The deferral policy applied to the transaction.
      *
      * **Examples:** `B2B` (invoiced orders), `DD7` (delivery date policy)
      * @param  ?\DateTimeInterface  $maturityDate  A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
      * @param  ?\DateTimeInterface  $startTime  A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
      * @param  ?\DateTimeInterface  $endTime  A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+     * @param  Promotion[]|null  $promotions  The promotions that are applied, with their details.
+     * @param  ?string  $adjustmentId  The identifier of the adjustment or reimbursement.
+     * @param  ?string  $claimId  The identifier of the claim that led to the reimbursement, such as a SAFE-T claim or an Amazon Shipping claim.
+     * @param  ?string  $reasonCode  The reason code for the adjustment.
+     * @param  ?string  $reasonDescription  The description of the reason code.
+     * @param  ?string  $sellerOrderId  The order identifier that the seller assigned to the order.
      */
     public function __construct(
         public string $contextType,
         public ?string $storeName = null,
         public ?string $orderType = null,
         public ?string $channel = null,
+        public ?string $sellerStoreName = null,
+        public ?string $providerId = null,
         public ?string $asin = null,
         public ?string $sku = null,
         public ?int $quantityShipped = null,
@@ -47,9 +60,16 @@ final class Context extends Dto
         public ?string $paymentMethod = null,
         public ?string $paymentReference = null,
         public ?\DateTimeInterface $paymentDate = null,
+        public ?array $payments = null,
         public ?string $deferralReason = null,
         public ?\DateTimeInterface $maturityDate = null,
         public ?\DateTimeInterface $startTime = null,
         public ?\DateTimeInterface $endTime = null,
+        public ?array $promotions = null,
+        public ?string $adjustmentId = null,
+        public ?string $claimId = null,
+        public ?string $reasonCode = null,
+        public ?string $reasonDescription = null,
+        public ?string $sellerOrderId = null,
     ) {}
 }

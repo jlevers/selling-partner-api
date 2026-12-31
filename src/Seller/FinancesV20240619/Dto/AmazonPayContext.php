@@ -15,13 +15,17 @@ use SellingPartnerApi\Dto;
 final class AmazonPayContext extends Dto
 {
     /**
-     * @param  ?string  $storeName  The name of the store that is related to the transaction.
-     * @param  ?string  $orderType  The order type of the transaction.
-     * @param  ?string  $channel  The channel of the transaction. For example: `MFN`.
+     * @param  ?string  $storeName  **Deprecated.** Not returned. Use `sellerStoreName`. The name of the store that is related to the transaction.
+     * @param  ?string  $orderType  **Deprecated.** Not returned. The order type of the transaction.
+     * @param  ?string  $channel  The sales channel for the transaction.
+     * @param  ?string  $sellerStoreName  The seller's store name where the payment event occurred.
+     * @param  ?string  $providerId  The Amazon-defined identifier of the solution provider.
      */
     public function __construct(
         public ?string $storeName = null,
         public ?string $orderType = null,
         public ?string $channel = null,
+        public ?string $sellerStoreName = null,
+        public ?string $providerId = null,
     ) {}
 }

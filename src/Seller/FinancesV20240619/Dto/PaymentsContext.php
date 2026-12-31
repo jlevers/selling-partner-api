@@ -14,16 +14,20 @@ use SellingPartnerApi\Dto;
 
 final class PaymentsContext extends Dto
 {
+    protected static array $complexArrayTypes = ['payments' => Payment::class];
+
     /**
-     * @param  ?string  $paymentType  The type of payment.
-     * @param  ?string  $paymentMethod  The method of payment.
-     * @param  ?string  $paymentReference  The reference number of the payment.
+     * @param  ?string  $paymentType  **Deprecated.** Not returned. The type of payment.
+     * @param  ?string  $paymentMethod  **Deprecated.** Not returned. Use `payments[].paymentMethod`. The method of payment.
+     * @param  ?string  $paymentReference  **Deprecated.** Not returned. The reference number of the payment.
      * @param  ?\DateTimeInterface  $paymentDate  A date in [ISO 8601](https://developer-docs.amazon.com/sp-api/docs/iso-8601) date-time format.
+     * @param  Payment[]|null  $payments  The payment instruments that were charged for the transaction. There is one entry per instrument.
      */
     public function __construct(
         public ?string $paymentType = null,
         public ?string $paymentMethod = null,
         public ?string $paymentReference = null,
         public ?\DateTimeInterface $paymentDate = null,
+        public ?array $payments = null,
     ) {}
 }

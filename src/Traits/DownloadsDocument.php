@@ -4,19 +4,17 @@ declare(strict_types=1);
 
 namespace SellingPartnerApi\Traits;
 
+use Generator;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Psr7\Header;
 use GuzzleHttp\Psr7\InflateStream;
 use InvalidArgumentException;
-use OpenSpout\Reader\CSV\Options;
-use OpenSpout\Reader\CSV\Reader as CSVReader;
-use OpenSpout\Reader\XLSX\Options as XLSXOptions;
-use OpenSpout\Reader\XLSX\Reader as XLSXReader;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 use RuntimeException;
 use SellingPartnerApi\Enums\ContentType;
+use Shuchkin\SimpleXLSX;
 use SimpleXMLElement;
 
 trait DownloadsDocument
@@ -139,57 +137,83 @@ trait DownloadsDocument
 
     protected function parseSpreadsheet(string $contents): array
     {
-        $tmpFilename = tempnam(sys_get_temp_dir(), 'tempdoc_spapi');
-        $tempFile = fopen($tmpFilename, 'r+');
-        fwrite($tempFile, $contents);
-        fclose($tempFile);
+        $rows = $this->documentTypeInfo['contentType'] === ContentType::XLSX
+            ? $this->readXlsxRows($contents)
+            : $this->readDelimitedRows($contents);
 
-        $options = match ($this->documentTypeInfo['contentType']) {
-            ContentType::CSV => new Options,
-            ContentType::TAB => new Options,
-            ContentType::XLSX => new XLSXOptions,
-        };
-        if ($this->documentTypeInfo['contentType'] === ContentType::TAB) {
-            $options->FIELD_DELIMITER = "\t";
-        }
-        if ($this->encoding) {
-            $options->ENCODING = $this->encoding;
+        $header = null;
+        $data = [];
+        foreach ($rows as $row) {
+            if ($header === null) {
+                $header = $row;
+
+                continue;
+            }
+            // Some documents repeat the header row partway through
+            if ($row === $header) {
+                continue;
+            }
+            $data[] = array_combine($header, $row);
         }
 
-        // Amazon doesn't use enclosure characters, and passing an empty string to setEnclosure
-        // results in the default enclosure being used (a double quote character), so we use a
+        return $data;
+    }
+
+    /**
+     * Reads the rows of a CSV or TSV document. By this point, download() has removed any UTF-8
+     * BOMs and converted the contents to UTF-8.
+     *
+     * @return Generator<int, array<int, string>>
+     */
+    protected function readDelimitedRows(string $contents): Generator
+    {
+        $delimiter = $this->documentTypeInfo['contentType'] === ContentType::TAB ? "\t" : ',';
+
+        // Amazon doesn't use enclosure characters, and fgetcsv() requires one, so we use a
         // bizarre character to avoid recognizing double quotes as enclosures.
         // Thanks @gregordonsky (https://github.com/gregordonsky) for the idea!
         // There are a couple kinds of reports that use normal double-quote enclosures, so we
         // need to check if this report type is one of them before setting the enclosure char.
-        if (! $this->documentTypeInfo['quoteEnclosure']) {
-            $options->FIELD_ENCLOSURE = chr(0);
-        }
+        $enclosure = $this->documentTypeInfo['quoteEnclosure'] ? '"' : chr(0);
 
-        $reader = match ($this->documentTypeInfo['contentType']) {
-            ContentType::CSV, ContentType::TAB => new CSVReader($options),
-            ContentType::XLSX => new XLSXReader($options),
-        };
-        $reader->open($tmpFilename);
+        $stream = fopen('php://temp', 'r+');
+        fwrite($stream, $contents);
+        rewind($stream);
 
-        $data = [];
-        foreach ($reader->getSheetIterator() as $sheet) {
-            $rowIterator = $sheet->getRowIterator();
-            $rowIterator->next();
-            $header = $rowIterator->current()->toArray();
-
-            foreach ($rowIterator as $row) {
-                if ($row->toArray() === $header) {
+        try {
+            while (($row = fgetcsv($stream, null, $delimiter, $enclosure, '')) !== false) {
+                // fgetcsv() returns [null] for blank lines
+                if ($row === [null]) {
                     continue;
                 }
-                $data[] = array_combine($header, $row->toArray());
+                yield $row;
             }
+        } finally {
+            fclose($stream);
+        }
+    }
 
-            // There are no multi-sheet documents
-            break;
+    /**
+     * Reads the rows of the first sheet of an XLSX document. Numbers are returned as ints or
+     * floats, dates as 'Y-m-d H:i:s' strings, and empty cells as empty strings.
+     *
+     * @return Generator<int, array<int, string|int|float|bool>>
+     */
+    protected function readXlsxRows(string $contents): Generator
+    {
+        $xlsx = SimpleXLSX::parseData($contents);
+        if (! $xlsx) {
+            throw new RuntimeException('Unable to parse XLSX document: '.SimpleXLSX::parseError());
         }
 
-        return $data;
+        // There are no multi-sheet documents
+        foreach ($xlsx->readRows(0) as $row) {
+            // Rows that are missing from the sheet are returned as rows of empty strings
+            if (array_filter($row, fn ($cell) => $cell !== '') === []) {
+                continue;
+            }
+            yield $row;
+        }
     }
 
     protected static function documentTypeInfo(string $documentTypeName): array

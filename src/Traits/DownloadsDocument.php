@@ -16,6 +16,7 @@ use RuntimeException;
 use SellingPartnerApi\Enums\ContentType;
 use Shuchkin\SimpleXLSX;
 use SimpleXMLElement;
+use ValueError;
 
 trait DownloadsDocument
 {
@@ -246,33 +247,50 @@ trait DownloadsDocument
         return $documentTypeInfo;
     }
 
-    protected function detectEncoding(string $contents, ResponseInterface $response): string
+    /**
+     * Returns the encoding of the document contents, or null if it can't be detected.
+     */
+    protected function detectEncoding(string $contents, ResponseInterface $response): ?string
     {
         // If the encoding is not supported, default to system default encoding
-        if ($this->encoding && ! in_array(strtoupper($this->encoding), mb_list_encodings(), true)) {
-            $encoding = static::$defaultEncoding;
-        } elseif (! $this->encoding) {
-            // If encoding is not provided try to automatically detect the encoding from the HTTP response
-            // In some reports, japanese encoding is not sent in the response header,
-            // so need to be forced as an option
-            $encodings = [static::$defaultEncoding, 'CP932'];
-            if ($response->hasHeader('Content-Type')) {
-                $parsed = Header::parse($response->getHeader('Content-Type'));
-
-                foreach ($parsed as $header) {
-                    if ($header['charset'] ?? null) {
-                        // Some reports are reporting 'Cp1252' encoding in the header,
-                        // while they really are 'ISO-8859-1'.
-                        $headerEncoding = str_replace('Cp1252', 'ISO-8859-1', $header['charset']);
-                        array_unshift($encodings, $headerEncoding);
-                        break;
-                    }
-                }
-            }
-
-            $encoding = mb_detect_encoding($contents, $encodings, true);
+        if ($this->encoding) {
+            return static::isSupportedEncoding($this->encoding) ? $this->encoding : static::$defaultEncoding;
         }
 
-        return $encoding;
+        // If encoding is not provided try to automatically detect the encoding from the HTTP response
+        // In some reports, japanese encoding is not sent in the response header,
+        // so need to be forced as an option
+        $encodings = [static::$defaultEncoding, 'CP932'];
+        if ($response->hasHeader('Content-Type')) {
+            $parsed = Header::parse($response->getHeader('Content-Type'));
+
+            foreach ($parsed as $header) {
+                if ($header['charset'] ?? null) {
+                    // Some reports are reporting 'Cp1252' encoding in the header,
+                    // while they really are 'ISO-8859-1'.
+                    $headerEncoding = str_replace('Cp1252', 'ISO-8859-1', $header['charset']);
+                    if (static::isSupportedEncoding($headerEncoding)) {
+                        array_unshift($encodings, $headerEncoding);
+                    }
+                    break;
+                }
+            }
+        }
+
+        return mb_detect_encoding($contents, $encodings, true) ?: null;
+    }
+
+    /**
+     * Whether mbstring supports the given encoding, by any of its names or aliases.
+     */
+    protected static function isSupportedEncoding(string $encoding): bool
+    {
+        try {
+            mb_encoding_aliases($encoding);
+
+            return true;
+        } catch (ValueError) {
+            return false;
+        }
     }
 }

@@ -9,6 +9,7 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Utils;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Saloon\Config;
 use Saloon\Http\Faking\MockClient;
@@ -166,5 +167,58 @@ class DocumentDownloadTest extends TestCase
                 ['item-name' => 'Gadget', 'price' => '2'],
             ], $data, $charset);
         }
+    }
+
+    private function downloadDocument(string $contents, ?string $charset, ?string $encoding): array
+    {
+        $headers = $charset ? ['Content-Type' => "text/tab-separated-values; charset={$charset}"] : [];
+        $client = new HttpClient(['handler' => HandlerStack::create(new MockHandler([
+            new Response(200, $headers, $contents),
+        ]))]);
+        $document = new ReportDocument('TEST_ID', 'https://test.com/report.txt');
+
+        return $document->download('GET_MERCHANT_LISTINGS_ALL_DATA', true, $encoding, $client);
+    }
+
+    public static function explicitEncodingProvider(): array
+    {
+        return [
+            'CP932' => ['CP932', 'CP932', 'こんにちは世界'],
+            'ISO-8859-1' => ['ISO-8859-1', 'ISO-8859-1', 'Gähnen'],
+            // Valid encoding names that aren't spelled the way mb_list_encodings() spells them
+            'mixed case' => ['ISO-8859-1', 'Windows-1252', 'Gähnen'],
+            'alias' => ['ISO-8859-1', 'latin1', 'Gähnen'],
+            'lower case' => ['CP932', 'cp932', 'こんにちは世界'],
+            // Unsupported encodings fall back to the default encoding
+            'unsupported' => ['ISO-8859-1', 'not-an-encoding', 'G?hnen'],
+        ];
+    }
+
+    #[DataProvider('explicitEncodingProvider')]
+    public function test_document_download_with_explicit_encoding(string $file, string $encoding, string $expected): void
+    {
+        $contents = file_get_contents("./tests/MockData/{$file}EncodedFile.txt");
+
+        $data = $this->downloadDocument($contents, null, $encoding);
+
+        $this->assertSame($expected, $data[0]['Field1']);
+    }
+
+    public function test_document_download_with_undetectable_encoding(): void
+    {
+        // Invalid as both UTF-8 and CP932, so detection fails and the internal encoding is used
+        $data = $this->downloadDocument("Field1\tField2\nMa\xFF\xFF\tx\n", null, null);
+
+        $this->assertSame(['Field1' => 'Ma??', 'Field2' => 'x'], $data[0]);
+    }
+
+    public function test_document_download_with_unsupported_charset_header(): void
+    {
+        // An unknown charset in the header is ignored, and the encoding is detected instead
+        $contents = file_get_contents('./tests/MockData/CP932EncodedFile.txt');
+
+        $data = $this->downloadDocument($contents, 'not-an-encoding', null);
+
+        $this->assertSame('こんにちは世界', $data[0]['Field1']);
     }
 }
